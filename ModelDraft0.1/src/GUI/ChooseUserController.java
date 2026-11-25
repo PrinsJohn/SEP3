@@ -15,9 +15,11 @@ import javafx.stage.Stage;
 
 public class ChooseUserController
 {
+  private ViewHandler viewHandler;
   private static int currentUser;
   private static String currentUserName;
   public static ArrayList<CareTaker> careTakersList = new ArrayList<>();
+
 
   public int getCurrentUser() {
     return currentUser;
@@ -48,5 +50,8 @@ public class ChooseUserController
     stage.show();
   }
 
-
+  public void init(ViewHandler viewHandler)
+  {
+    this.viewHandler = viewHandler;
+  }
 }

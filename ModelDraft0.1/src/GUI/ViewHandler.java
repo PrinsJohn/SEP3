@@ -17,7 +17,7 @@ public class ViewHandler
     this.primaryStage = primaryStage;
     this.primaryStage.setTitle("Test Window");
     FXMLLoader loader = new FXMLLoader();
-    String fileName = "FirstView.fxml";
+    String fileName = "ChooseUserView.fxml";
     loader.setLocation(getClass().getResource(fileName)); //OBS: Filnavn - vi beskytter os med try/catch
     try
     {
