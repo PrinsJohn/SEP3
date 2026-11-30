@@ -1,4 +1,4 @@
-package GUI;
+package gui;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -9,8 +9,10 @@ import java.io.IOException;
 public class ViewHandler
 {
   private Stage primaryStage;
-  private Scene simpleGUIScene;
+  private Scene chooseUser;
+  private Scene homePage;
   private ChooseUserController chooseUserController;
+  private HomePageController homePageController;
 
   public ViewHandler(Stage primaryStage)
   {
@@ -21,11 +23,11 @@ public class ViewHandler
     loader.setLocation(getClass().getResource(fileName)); //OBS: Filnavn - vi beskytter os med try/catch
     try
     {
-      simpleGUIScene = new Scene(loader.load());
+      chooseUser = new Scene(loader.load());
 
       chooseUserController = loader.getController();
       chooseUserController.init(this);
-      this.primaryStage.setScene(simpleGUIScene);
+      this.primaryStage.setScene(chooseUser);
     }
     catch (IOException e)
     {
@@ -34,4 +36,6 @@ public class ViewHandler
     }
     primaryStage.show();
   }
+
+
 }
