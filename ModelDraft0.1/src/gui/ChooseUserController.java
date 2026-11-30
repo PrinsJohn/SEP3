@@ -2,13 +2,13 @@ package gui;
 
 import java.util.ArrayList;
 import model.CareTaker;
-import javafx.scene.image.Image;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.EPJModel;
 
 public class ChooseUserController
 {
@@ -44,13 +44,12 @@ public class ChooseUserController
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.setScene(new Scene(loader.load()));
     stage.setTitle("Choose Department, User: " + careTakersList.get(currentUser - 1).getFullName());
-    stage.getIcons().add(new Image(getClass().getResourceAsStream(
-        "/gui/logo.png")));
     stage.show();
   }
 
-  public void init(ViewHandler viewHandler)
+  public void init(ViewHandler viewHandler, EPJModel model)
   {
     this.viewHandler = viewHandler;
+    this.model = model;
   }
 }

@@ -3,33 +3,30 @@ package gui;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import model.EPJModel;
-
 
 import java.io.IOException;
 
 public class ViewHandler
 {
   private Stage primaryStage;
-  private Scene chooseUser;
-  private Scene homePage;
+  private Scene chooseUserScene;
+  private Scene homePageScene;
   private ChooseUserController chooseUserController;
   private HomePageController homePageController;
 
   public ViewHandler(Stage primaryStage)
   {
     this.primaryStage = primaryStage;
-    this.primaryStage.setTitle("Test Window");
+    this.primaryStage.setTitle("CareFlow");
     FXMLLoader loader = new FXMLLoader();
     String fileName = "ChooseUserView.fxml";
     loader.setLocation(getClass().getResource(fileName)); //OBS: Filnavn - vi beskytter os med try/catch
     try
     {
-      chooseUser = new Scene(loader.load());
-
+      chooseUserScene = new Scene(loader.load());
       chooseUserController = loader.getController();
-      chooseUserController.init(this);
-      this.primaryStage.setScene(chooseUser);
+      chooseUserController.init(this, model);
+      this.primaryStage.setScene(chooseUserScene);
     }
     catch (IOException e)
     {
