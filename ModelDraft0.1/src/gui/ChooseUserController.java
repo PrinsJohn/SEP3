@@ -1,7 +1,7 @@
-package GUI;
+package gui;
 
 import java.util.ArrayList;
-import Model.CareTaker;
+import model.CareTaker;
 import javafx.scene.image.Image;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -39,11 +39,13 @@ public class ChooseUserController
   }
 
   private void switchToHomePage(ActionEvent event) throws Exception {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/GUI/HomePageView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource(
+        "/gui/HomePageView.fxml"));
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.setScene(new Scene(loader.load()));
     stage.setTitle("Choose Department, User: " + careTakersList.get(currentUser - 1).getFullName());
-    stage.getIcons().add(new Image(getClass().getResourceAsStream("/GUI/logo.png")));
+    stage.getIcons().add(new Image(getClass().getResourceAsStream(
+        "/gui/logo.png")));
     stage.show();
   }
 

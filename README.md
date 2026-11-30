@@ -1,1 +1,1 @@
-Ignorér alle filer i GUI pakken. De skal laves om.
+Ignorér alle filer i gui pakken. De skal laves om.

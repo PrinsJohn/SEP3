@@ -1,4 +1,4 @@
-package Model;
+package model;
 
 public class CareTaker extends Person
 {
