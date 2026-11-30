@@ -1,4 +1,4 @@
-package ModelLogic;
+package Model;
 import java.util.ArrayList;
 
 public class Department

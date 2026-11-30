@@ -1,4 +1,4 @@
-package ModelLogic;
+package Model;
 public abstract class Person
 {
   private String firstName, lastName, cprNo;

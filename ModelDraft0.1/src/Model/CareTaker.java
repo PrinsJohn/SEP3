@@ -1,4 +1,4 @@
-package ModelLogic;
+package Model;
 
 public class CareTaker extends Person
 {
