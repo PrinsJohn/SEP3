@@ -1,5 +1,8 @@
 package dto;
 
+// DATA TRANSFER OBJECT
+// Det er denne klasse som view får lov at snakke med - ikke selve Patient
+
 public class PatientDto {
   private final String firstName;
   private final String lastName;

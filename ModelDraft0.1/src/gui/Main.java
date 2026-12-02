@@ -8,11 +8,11 @@ import gui.ViewHandler;
 
 
 public class Main extends Application {
-  public void start (Stage primaryStage){
-    new ViewHandler(primaryStage);
-  }
-  public static void main(String[] args)
-  {
+  public static void main(String[] args){
     Application.launch(Main.class);
+  }
+  @Override public void start(Stage primaryStage){
+    EPJModel model = new EPJModelManager();
+    new ViewHandler(primaryStage, model);
   }
 }
