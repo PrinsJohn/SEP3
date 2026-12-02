@@ -22,7 +22,6 @@ public class Department
     Department other = (Department)obj;
     return deptName.equals(other.deptName) && deptNo == other.deptNo && rooms.equals(other.rooms);
   }
-
   public String getDeptName() {return deptName;}
   public void setDeptName(String deptName) {this.deptName = deptName;}
   public int getDepNo() {return deptNo;}

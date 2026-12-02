@@ -18,7 +18,7 @@ public class Room
     return "RoomNo.: " + roomNumber + ", No. of beds: " + (numberOfBeds - patients.size()) + "/" + numberOfBeds;
   }
 
-  public boolean equals(Object obj){
+  public boolean equals(Object obj){ // Tjek op på om den kontrollerer alt
     if(!(obj instanceof Room))
       return false;
     Room other = (Room)obj;
