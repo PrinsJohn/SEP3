@@ -2,6 +2,9 @@ package gui;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import model.EPJModel;
+import model.EPJModelManager;
+import gui.ViewHandler;
 
 
 public class Main extends Application {

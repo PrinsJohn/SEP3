@@ -16,7 +16,7 @@ public class ChooseUserController
   private static int currentUser;
   private static String currentUserName;
   public static ArrayList<CareTaker> careTakersList = new ArrayList<>();
-
+  private EPJModel model;
 
   public int getCurrentUser() {
     return currentUser;
