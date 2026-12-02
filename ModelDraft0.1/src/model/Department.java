@@ -52,9 +52,9 @@ public class Department
   public void addRoom(Room room) { // Overloadet metode
     this.rooms.add(room); // Tilføjer et eksisterende Room-objekt, oprettet et andet sted
   }
-  public void addRoom(int numberOfBeds, int roomNumber) {
+  public void addRoom(int numberOfBeds, int roomNumber) { // Skal måske smides i en "DepartmentModelManager"
     Room newRoom = new Room(numberOfBeds, roomNumber);
-    this.rooms.add(newRoom); // Tilføjer et nyt rum
+    this.rooms.add(newRoom);
   }
   public void removeRoom(Room room){ // metode bør måske overloades med en indeks-værdi baseret variation?
     this.rooms.remove(room);
