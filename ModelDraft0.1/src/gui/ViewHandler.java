@@ -3,7 +3,7 @@ package gui;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import model.EPJModel;
+import model.DepartmentModel;
 
 import java.io.IOException;
 
@@ -16,7 +16,7 @@ public class ViewHandler {
   private ChooseUserController chooseUserController;
   private HomePageController homePageController;
 
-  public ViewHandler(Stage primaryStage, EPJModel model){
+  public ViewHandler(Stage primaryStage, DepartmentModel model){
     this.primaryStage = primaryStage;
     this.primaryStage.setTitle("CareFlow");
     FXMLLoader loader = new FXMLLoader();

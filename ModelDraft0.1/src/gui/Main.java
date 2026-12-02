@@ -2,17 +2,15 @@ package gui;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import model.EPJModel;
-import model.EPJModelManager;
-import gui.ViewHandler;
-
+import model.DepartmentModel;
+import model.DepartmentModelManager;
 
 public class Main extends Application {
   public static void main(String[] args){
     Application.launch(Main.class);
   }
   @Override public void start(Stage primaryStage){
-    EPJModel model = new EPJModelManager();
+    DepartmentModel model = new DepartmentModelManager();
     new ViewHandler(primaryStage, model);
   }
 }
