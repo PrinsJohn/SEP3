@@ -8,6 +8,8 @@ import model.EPJModel;
 import java.io.IOException;
 
 public class ViewHandler {
+  public static final String CHOOSE_USER_SCENE = "CHOOSE_USER_SCENE";
+  public static final String HOME_PAGE_SCENE = "HOME_PAGE_SCENE";
   private Stage primaryStage;
   private Scene chooseUserScene;
   private Scene homePageScene;
