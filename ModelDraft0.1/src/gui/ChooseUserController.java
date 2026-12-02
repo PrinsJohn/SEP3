@@ -43,7 +43,7 @@ public class ChooseUserController
         "/gui/HomePageView.fxml"));
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.setScene(new Scene(loader.load()));
-    stage.setTitle("Choose Department, User: " + careTakersList.get(currentUser - 1).getFullName());
+    stage.setTitle("Choose Department,  User: " + careTakersList.get(currentUser - 1).getFullName());
     stage.show();
   }
 
