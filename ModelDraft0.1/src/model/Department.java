@@ -6,11 +6,13 @@ public class Department
   private String deptName;
   private int deptNo;
   private ArrayList<Room> rooms;
+  private ArrayList<CareTaker> careTakers;
 
   public Department(String deptName, int deptNo) {
     this.deptName = deptName;
     this.deptNo   = deptNo;
     this.rooms = new ArrayList<>();
+    this.careTakers = new ArrayList<>();
   }
   public String toString(){
     return "Dept.No.: " + deptNo + ": " + deptName + ". Number of rooms: "
@@ -35,6 +37,18 @@ public class Department
     }
     return sum;
   }
+  public Room getRoom(int roomNumber){
+    for (Room room : rooms)
+      if (room.getRoomNumber() == roomNumber)
+        return room;
+    return null;
+  }
+  public CareTaker getCareTaker(int employeeNo){
+    for (CareTaker careTaker : careTakers)
+      if (careTaker.getEmployeeNo() == employeeNo)
+        return careTaker;
+    return null;
+  }
   public void addRoom(Room room) { // Overloadet metode
     this.rooms.add(room); // Tilføjer et eksisterende Room-objekt, oprettet et andet sted
   }
@@ -44,5 +58,12 @@ public class Department
   }
   public void removeRoom(Room room){ // metode bør måske overloades med en indeks-værdi baseret variation?
     this.rooms.remove(room);
+  }
+
+  public void addCareTaker(CareTaker careTaker){
+    this.careTakers.add(careTaker);
+  }
+  public void removeCareTaker(CareTaker careTaker){ // metode bør måske overloades med en indeks-værdi baseret variation?
+    this.careTakers.remove(careTaker);
   }
 }
