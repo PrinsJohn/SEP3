@@ -9,8 +9,8 @@ public class Room
   private ArrayList<Patient> patients; // 0..* patienter
 
   public Room(int numberOfBeds, int roomNumber) { // Constructor
-    this.numberOfBeds=numberOfBeds;
-    this.roomNumber=roomNumber;
+    this.numberOfBeds = numberOfBeds;
+    this.roomNumber = roomNumber;
     this.patients = new ArrayList<>();
   }
 
@@ -25,7 +25,7 @@ public class Room
     return numberOfBeds== other.numberOfBeds && roomNumber == other.roomNumber;
   }
 
-  public boolean addPatient(Patient patient) {
+  public boolean addPatient(Patient patient) { //OBS Tjek lige om det skal være en boolean !!!!
     if (getAvailableBeds() <= 0) { // Tjek om rummet har ledige pladser
       return false;
     }
