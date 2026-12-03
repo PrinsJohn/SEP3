@@ -8,12 +8,13 @@ import java.util.ArrayList;
 // Det som View får lov at snakke med
 // alle de relevante metoder som GUI skal bruge ift department
 public interface DepartmentModel {
+
   // Department
   String getDepartmentName();
 
   // CareTaker
   boolean addCareTaker(String firstName, String lastName, String cprNo, int employeeNo); // Boolean fordi den skal kunne blive afvist. Asbjørn har brugt void i Company eksemplet.
-  ArrayList<CareTakerDto> getAllCareTakers();
+  ArrayList<CareTakerDto> getCareTakers();
   void setCurrentCareTaker(int employeeNo); // Vigtigt ift dokumentation
   CareTakerDto getCurrentCareTaker(); // - Hvem har oprettet et notat
 
@@ -23,7 +24,7 @@ public interface DepartmentModel {
   RoomDto getRoom(int roomNumber);
 
   // Patient
-  boolean addPatient(String firstName, String lastName, String cprNo);
+  boolean addPatient(String firstName, String lastName, String cprNo, String address);
   PatientDto getPatient(String cprNo);
   ArrayList<PatientDto> getAdmittedPatients();
   ArrayList<PatientDto> getDischargedPatients();

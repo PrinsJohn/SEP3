@@ -10,7 +10,7 @@ public class Main extends Application {
     Application.launch(Main.class);
   }
   @Override public void start(Stage primaryStage){
-    DepartmentModel model = new DepartmentModelManager();
+    DepartmentModel model = new DepartmentModelManager("Medical Department", 1);
     new ViewHandler(primaryStage, model);
   }
 }
