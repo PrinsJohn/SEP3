@@ -27,7 +27,7 @@ public class DepartmentModelManager implements DepartmentModel
   // Caretaker
   @Override public boolean addCareTaker(String firstName, String lastName, String cprNo, int employeeNo) {
     if (department.getCareTakerById(employeeNo) != null) { // Bør man lave try/catch her? -> OutOfBoundsExeption osv..
-      return false; // Afvist: medarbejdernummeret er allerede taget
+      return false;                                        // Afvist: medarbejdernummeret er allerede taget
     }
     department.addCareTaker(new CareTaker(firstName, lastName, cprNo, employeeNo));
     return true;
@@ -73,6 +73,62 @@ public class DepartmentModelManager implements DepartmentModel
       return null;
     }
     return createRoomDto(room);                     // Returnerer et DTO baseret på det valgte rum
+  }
+
+  // Patient
+  @Override public boolean addPatient(String firstName, String lastName, String cprNo, String address) {
+    if (department.getPatientById(cprNo) != null) { // Dublet-tjek ligesom med de andre add-metoder
+      return false;                                  // Den er *ikke* null: CPR-nummeret findes allerede
+    }
+    Patient patient = new Patient(firstName, lastName, cprNo, address);
+    department.addPatient(patient);
+    return true;
+  }
+  @Override public PatientDto getPatientByCpr(String cprNo) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null) {
+      return null;
+    }
+    return createPatientDto(patient);
+  }
+  @Override public ArrayList<PatientDto> getAdmittedPatients() {
+    ArrayList<PatientDto> list = new ArrayList<>();    // Laver en ny liste
+    for (Patient patient : department.getPatients()) { // Går alle patienterne i *AFDELINGEN* igennem
+      if (!patient.isDischarged()) {                   // Tjekker om de *IKKE* er udskrevet
+        list.add(createPatientDto(patient));           // Tilføjer til listen
+      }
+    }
+    return list;
+  }
+  @Override public ArrayList<PatientDto> getDischargedPatients() {
+    ArrayList<PatientDto> list = new ArrayList<>();     // Laver en ny liste
+    for (Patient patient : department.getPatients()) {  // Går alle patienterne i *AFDELINGEN* igennem
+      if (patient.isDischarged()) {                     // Tjekker om de *ER* udskrevet
+        list.add(createPatientDto(patient));            // Tilføjer til listen
+      }
+    }
+    return list;
+  }
+  @Override public ArrayList<PatientDto> getPatientsInRoom(int roomNumber) {
+    ArrayList<PatientDto> list = new ArrayList<>();     // Laver en ny liste
+    Room room = department.getRoomById(roomNumber);     // Finder *RUMMET* i *AFDELINGEN*
+    if (room != null) {                                 // OBS ERSTAT MÅSKE MED TRY/CATCH ??
+      for (Patient patient : room.getPatients()) {      // Går alle patienterne i *RUMMET* igennem
+        list.add(createPatientDto(patient));
+      }
+    }
+    return list;
+  }
+  @Override public boolean assignPatientToRoom(String cprNo, int roomNumber) {
+    Patient patient = department.getPatientById(cprNo); // Finder patienten i afdelingens liste ud fra CPR nr
+    Room room = department.getRoomById(roomNumber);     // Finder rummet i afdelingens liste ud fra rum nr
+    if (patient == null || room == null) {              // null-tjek - skal specificeres så den returnerer en fejlmeddelelse
+      return false;
+    }
+    if (patient.isDischarged()) {
+      return false;
+    }
+    return patient.assignToRoom(room);
   }
 
 

@@ -57,7 +57,7 @@ public class Department
         return careTaker;
     return null;
   }
-  public Patient getPatientByCpr(String cprNo) {
+  public Patient getPatientById(String cprNo) {
     for (Patient patient : patients) {
       if (patient.getCprNo().equals(cprNo)) {
         return patient;
