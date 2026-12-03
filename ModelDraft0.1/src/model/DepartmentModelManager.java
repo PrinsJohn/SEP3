@@ -24,7 +24,7 @@ public class DepartmentModelManager implements DepartmentModel
     return department.getDeptName();
   }
 
-  // Caretaker
+  // CARETAKER ************************************
   @Override public boolean addCareTaker(String firstName, String lastName, String cprNo, int employeeNo) {
     if (department.getCareTakerById(employeeNo) != null) { // Bør man lave try/catch her? -> OutOfBoundsExeption osv..
       return false;                                        // Afvist: medarbejdernummeret er allerede taget
@@ -41,7 +41,7 @@ public class DepartmentModelManager implements DepartmentModel
   }
   @Override public void setCurrentCareTaker(int employeeNo) {
     CareTaker careTaker = department.getCareTakerById(employeeNo);
-    if (careTaker != null) {
+    if (careTaker != null) {               // SKAL LAVES OM -> currentCareTaker SKAL DEFINERES
       currentCareTaker = careTaker;
     }
   }
@@ -52,7 +52,7 @@ public class DepartmentModelManager implements DepartmentModel
     return createCareTakerDto(currentCareTaker);
   }
 
-  // Room
+  // ROOM *********************************
   @Override public boolean addRoom(int numberOfBeds, int roomNumber){
     if (department.getRoomById(roomNumber) != null){ // "null" betyder at den ikke kunne finde et rum med det nummer
       return false;                                  // Altså bliver den afvist hvis vi *ikke* får "null"
@@ -75,7 +75,7 @@ public class DepartmentModelManager implements DepartmentModel
     return createRoomDto(room);                     // Returnerer et DTO baseret på det valgte rum
   }
 
-  // Patient
+  // PATIENT ***************************
   @Override public boolean addPatient(String firstName, String lastName, String cprNo, String address) {
     if (department.getPatientById(cprNo) != null) { // Dublet-tjek ligesom med de andre add-metoder
       return false;                                  // Den er *ikke* null: CPR-nummeret findes allerede
@@ -122,13 +122,39 @@ public class DepartmentModelManager implements DepartmentModel
   @Override public boolean assignPatientToRoom(String cprNo, int roomNumber) {
     Patient patient = department.getPatientById(cprNo); // Finder patienten i afdelingens liste ud fra CPR nr
     Room room = department.getRoomById(roomNumber);     // Finder rummet i afdelingens liste ud fra rum nr
-    if (patient == null || room == null) {              // null-tjek - skal specificeres så den returnerer en fejlmeddelelse
+    if (patient == null || room == null) {              // null-tjek
+      return false;                                     // - skal specificeres så den returnerer en fejlmeddelelse
+    }
+    if (patient.isDischarged()) {                       // Tjekker om patienten er udskrevet
+      return false;                                     // - skal specificeres så den returnerer en fejlmeddelelse
+    }
+    return patient.assignToRoom(room);                  // Forsøger at indskrive patienten på værelset vha. assignToRoom metoden
+  }
+  @Override public boolean dischargePatient(String cprNo) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null || patient.isDischarged()) {
       return false;
     }
-    if (patient.isDischarged()) {
-      return false;
+    patient.discharge();
+    return true;
+  }
+
+  //  CREATING DATA TRANSFER OBJECT **************************************
+  // Disse er *private* metoder - de implementerer *ikke* noget fra interface
+  // (Skal det hedde "createDto" eller "toDto" ??)
+  private PatientDto createPatientDto(Patient patient) {
+    String roomNumber = "No room";                                    // Default
+    if (patient.getRoom() != null) {                                  // Tjekker om den skal overskrive default
+      roomNumber = String.valueOf(patient.getRoom().getRoomNumber()); // Finder roomNumber for det pågældende rum for den pågældende patient
     }
-    return patient.assignToRoom(room);
+    return new PatientDto(patient.getFirstName(), patient.getLastName(), roomNumber,
+        patient.getCprNo(), department.getDeptName(), patient.isDischarged(), patient.getAddress());
+  }     // Opretter og returnerer PatientDto
+  private RoomDto createRoomDto(Room room) {
+    return new RoomDto(room.getNumberOfBeds(), room.getRoomNumber(), room.getAvailableBeds());
+  }
+  private CareTakerDto createCareTakerDto(CareTaker careTaker) {
+    return new CareTakerDto(careTaker.getFullName(), careTaker.getEmployeeNo());
   }
 
 
