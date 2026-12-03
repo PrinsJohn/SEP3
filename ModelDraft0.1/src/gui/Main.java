@@ -11,6 +11,18 @@ public class Main extends Application {
   }
   @Override public void start(Stage primaryStage){
     DepartmentModel model = new DepartmentModelManager("Medical Department", 1);
+    generateData(model);
     new ViewHandler(primaryStage, model);
   }
+
+  private void generateData(DepartmentModel model) {
+    model.addCareTaker("Anna", "Hansen", "111111-1111", 1);
+    model.addCareTaker("Bo", "Jensen", "222222-2222", 2);
+    model.addRoom(2, 101);
+    model.addRoom(1, 102);
+    model.addPatient("Karen", "Nielsen", "333333-3333", "TestVej 67");
+    model.assignPatientToRoom("333333-3333", 101);
+  }
+
+
 }

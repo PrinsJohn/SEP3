@@ -83,7 +83,7 @@ public class DepartmentModelManager implements DepartmentModel
     department.addPatient(patient);
     return true;
   }
-  @Override public PatientDto getPatientByCpr(String cprNo) {
+  @Override public PatientDto getPatientById(String cprNo) {
     Patient patient = department.getPatientById(cprNo);
     if (patient == null) {
       return null;

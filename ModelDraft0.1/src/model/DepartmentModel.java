@@ -21,11 +21,11 @@ public interface DepartmentModel {
   // Room
   boolean addRoom(int numberOfBeds, int roomNumber);
   ArrayList<RoomDto> getRooms();
-  RoomDto getRoom(int roomNumber);
+  RoomDto getRoomById(int roomNumber);
 
   // Patient
   boolean addPatient(String firstName, String lastName, String cprNo, String address);
-  PatientDto getPatient(String cprNo);
+  PatientDto getPatientById(String cprNo);
   ArrayList<PatientDto> getAdmittedPatients();
   ArrayList<PatientDto> getDischargedPatients();
   ArrayList<PatientDto> getPatientsInRoom(int roomNumber);
