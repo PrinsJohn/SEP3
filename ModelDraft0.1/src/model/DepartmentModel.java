@@ -20,7 +20,7 @@ public interface DepartmentModel {
 
   // Room
   boolean addRoom(int numberOfBeds, int roomNumber);
-  ArrayList<RoomDto> getAllRooms();
+  ArrayList<RoomDto> getRooms();
   RoomDto getRoom(int roomNumber);
 
   // Patient
