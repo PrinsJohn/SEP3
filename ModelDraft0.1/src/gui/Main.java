@@ -22,6 +22,9 @@ public class Main extends Application {
     model.addRoom(1, 102);
     model.addPatient("Karen", "Nielsen", "333333-3333", "TestVej 67");
     model.assignPatientToRoom("333333-3333", 101);
+    model.setCurrentCareTaker(1);
+    model.addEntry("333333-3333", "Patient arrived, stable condition.");
+    model.addEntry("333333-3333", "Blood pressure checked.");
   }
 
 
