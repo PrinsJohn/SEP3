@@ -17,10 +17,24 @@ public class Record
     nextEntryNo++;
     return newEntry;
   }
-
+  public RecordEntry getEntryById(int entryNo) {
+    for (RecordEntry entry : recordEntries) {
+      if (entry.getEntryNo() == entryNo) {
+        return entry;
+      }
+    }
+    return null;
+  }
+  public ArrayList<RecordEntry> searchEntries(String searchTerm) {
+    ArrayList<RecordEntry> result = new ArrayList<>();
+    for (RecordEntry entry : recordEntries) {
+      if (entry.containsText(searchTerm)) {
+        result.add(entry);
+      }
+    }
+    return result;
+  }
   public ArrayList<RecordEntry> getRecordEntries() {
     return recordEntries;
   }
-
-
 }

@@ -1,21 +1,16 @@
 package model;
-
 import java.time.LocalDate;
-
-public class RecordEntry
-{
+public class RecordEntry {
   private LocalDate entryDate;
   private String noteText;
   private CareTaker createdBy;
   private int entryNo;
-
   public RecordEntry(String noteText, CareTaker createdBy, int entryNo) {
     this.entryDate = LocalDate.now();
     this.noteText = noteText;
     this.createdBy = createdBy;
     this.entryNo = entryNo;
   }
-
   public LocalDate getEntryDate() {
     return entryDate;
   }
@@ -40,7 +35,5 @@ public class RecordEntry
   public void setEntryNo(int entryNo) {
     this.entryNo = entryNo;
   }
-
-
 }
 
