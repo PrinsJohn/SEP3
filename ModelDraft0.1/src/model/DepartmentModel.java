@@ -3,6 +3,7 @@ package model;
 import dto.CareTakerDto;
 import dto.PatientDto;
 import dto.RoomDto;
+import dto.RecordEntryDto;
 import java.util.ArrayList;
 
 // Det som View får lov at snakke med
@@ -31,4 +32,14 @@ public interface DepartmentModel {
   ArrayList<PatientDto> getPatientsInRoom(int roomNumber);
   boolean assignPatientToRoom(String cprNo, int roomNumber);
   boolean dischargePatient(String cprNo);
+
+  // Entries
+  boolean addEntry(String cprNo, String noteText);
+  ArrayList<RecordEntryDto> getEntries(String cprNo);
+  ArrayList<RecordEntryDto> searchEntries(String cprNo, String searchTerm);
+  RecordEntryDto getEntry(String cprNo, int entryNo);
+  boolean editEntry(String cprNo, int entryNo, String newText);
+  boolean deleteEntry(String cprNo, int entryNo);
+
+
 }

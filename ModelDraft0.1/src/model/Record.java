@@ -25,6 +25,15 @@ public class Record
     }
     return null;
   }
+  public ArrayList<RecordEntry> searchEntries(String searchTerm) {
+    ArrayList<RecordEntry> list = new ArrayList<>();
+    for (RecordEntry entry : recordEntries) {
+      if (entry.containsText(searchTerm)) {
+        list.add(entry);
+      }
+    }
+    return list;
+  }
   public ArrayList<RecordEntry> getRecordEntries() {
     return recordEntries;
   }

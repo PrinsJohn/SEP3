@@ -38,7 +38,7 @@ public class RecordEntry
   public boolean containsText(String searchTerm) {
     return noteText.toLowerCase().contains(searchTerm.toLowerCase());
   }
-  public boolean isEdited() {
+  public boolean isEdited() { // Returnerer true/false alt efter om editedBy har en værdi
     return editedBy != null;
   }
   public boolean isDeleted() {
