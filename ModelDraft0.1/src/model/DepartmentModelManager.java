@@ -2,9 +2,12 @@ package model;
 
 import dto.CareTakerDto; // Vi importerer fra dto pakken så vi kan bruge klasserne
 import dto.PatientDto;
+import dto.RecordEntryDto;
 import dto.RoomDto;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
+import java.util.Collections;
 
 // Bindeleddet mellem modellen og interface - interface snakker med GUI
 // Skal implementere de metoder som er etableret i interfacet (DepartmentModel)
@@ -138,6 +141,65 @@ public class DepartmentModelManager implements DepartmentModel
     return true;
   }
 
+  // ---------- Entries ----------
+  @Override public boolean addEntry(String cprNo, String noteText) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null) {
+      return false;
+    }
+    if (noteText.trim().isEmpty()) {
+      return false; // Use case 1, ALT3: tom note
+    }
+    patient.getRecord().addEntry(noteText, currentCareTaker);
+    return true;
+  }
+  @Override public ArrayList<RecordEntryDto> getEntries(String cprNo) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null) {
+      return new ArrayList<>();
+    }
+    return createRecordEntryDtoList(patient.getRecord().getRecordEntries());
+  }
+  @Override public ArrayList<RecordEntryDto> searchEntries(String cprNo, String searchTerm) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null) {
+      return new ArrayList<>();
+    }
+    return createRecordEntryDtoList(patient.getRecord().searchEntries(searchTerm));
+  }
+  @Override public RecordEntryDto getEntry(String cprNo, int entryNo) {
+    RecordEntry entry = findEntry(cprNo, entryNo);
+    if (entry == null) {
+      return null;
+    }
+    return createRecordEntryDto(entry);
+  }
+  @Override public boolean editEntry(String cprNo, int entryNo, String newText) {
+    RecordEntry entry = findEntry(cprNo, entryNo);
+    if (entry == null) {
+      return false;
+    }
+    if (newText.trim().isEmpty()) {
+      return false; // Tom tekst
+    }
+    if (entry.isDeleted() || !entry.isCreatedBy(currentCareTaker)) {
+      return false; // Use case 4, ALT1: kun egne entries, og ikke slettede
+    }
+    entry.edit(newText, currentCareTaker);
+    return true;
+  }
+  @Override public boolean deleteEntry(String cprNo, int entryNo) {
+    RecordEntry entry = findEntry(cprNo, entryNo);
+    if (entry == null) {
+      return false;
+    }
+    if (entry.isDeleted() || !entry.isCreatedBy(currentCareTaker)) {
+      return false;
+    }
+    entry.markAsDeleted(); // Entry bliver i journalen og er stadig synlig
+    return true;
+  }
+
   //  CREATING DATA TRANSFER OBJECT **************************************
   // Disse er *private* metoder - de implementerer *ikke* noget fra interface
   // (Skal det hedde "createDto" eller "toDto" ??)
@@ -155,6 +217,42 @@ public class DepartmentModelManager implements DepartmentModel
   private CareTakerDto createCareTakerDto(CareTaker careTaker) {
     return new CareTakerDto(careTaker.getFullName(), careTaker.getEmployeeNo());
   }
+  // Finder en RecordEntry ud fra patientens cpr og entryNo
+  private RecordEntry findEntry(String cprNo, int entryNo) {
+    Patient patient = department.getPatientById(cprNo);
+    if (patient == null) {
+      return null;
+    }
+    return patient.getRecord().getEntryById(entryNo);
+  }
+  private RecordEntryDto createRecordEntryDto(RecordEntry entry) {
+    String editedByName = "";
+    String editedDateTime = "";
+    if (entry.isEdited()) {
+      editedByName = entry.getEditedBy().getFullName();
+      editedDateTime = formatDateTime(entry.getEditedDateTime());
+    }
+    boolean editable = entry.isCreatedBy(currentCareTaker) && !entry.isDeleted();
+    return new RecordEntryDto(entry.getEntryNo(), entry.getNoteText(),
+        entry.getCreatedBy().getFullName(), formatDateTime(entry.getEntryDateTime()),
+        entry.isEdited(), editedByName, editedDateTime, entry.isDeleted(), editable);
+  }
+
+  // Liste af RecordEntry -> liste af DTO'er, nyeste først
+  private ArrayList<RecordEntryDto> createRecordEntryDtoList(ArrayList<RecordEntry> entries) {
+    ArrayList<RecordEntryDto> result = new ArrayList<>();
+    for (RecordEntry entry : entries) {
+      result.add(createRecordEntryDto(entry));
+    }
+    Collections.reverse(result); // Listen er oprettet ældst først, men vises nyeste først
+    return result;
+  }
+  // Tid -> tekst til visning
+  private String formatDateTime(LocalDateTime dateTime) {
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+    return dateTime.format(formatter);
+  }
+
 
 
 
