@@ -1,5 +1,14 @@
 package gui;
 
-public class PatientController
+import model.DepartmentModel;
+
+public class PatientController              // Jeg har sat den op ligesom i company eksemplet
 {
+  private ViewHandler viewHandler;
+  private DepartmentModel model;
+
+  public void init(ViewHandler viewHandler, DepartmentModel model) {
+    this.viewHandler = viewHandler;
+    this.model = model;
+  }
 }
