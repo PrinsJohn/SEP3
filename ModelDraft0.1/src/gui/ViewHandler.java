@@ -15,7 +15,6 @@ public class ViewHandler {
   private Scene homePageScene;
   private ChooseUserController chooseUserController;
   private HomePageController homePageController;
-
   public ViewHandler(Stage primaryStage, DepartmentModel model){
     this.primaryStage = primaryStage;
     this.primaryStage.setTitle("CareFlow");
@@ -31,8 +30,5 @@ public class ViewHandler {
       System.out.println("failed to load " + fileName);
       System.exit(1);
     }
-
   }
-
-
 }

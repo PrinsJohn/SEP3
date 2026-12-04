@@ -13,9 +13,9 @@ public class DepartmentModelManager implements DepartmentModel
   private Department department;
   private CareTaker currentCareTaker;
 
-  public DepartmentModelManager(String deptName, int deptNo) {
+  public DepartmentModelManager(String deptName, int deptNo) {    // Constructor
     department = new Department(deptName, deptNo);
-    currentCareTaker = null;
+    currentCareTaker = null;                                      // CurrentCareTaker er null indtil vi har angivet den
   }
 
   // Department
@@ -24,7 +24,7 @@ public class DepartmentModelManager implements DepartmentModel
   }
 
   // CARETAKER ************************************
-  @Override public boolean addCareTaker(String firstName, String lastName, String cprNo, int employeeNo) {
+  @Override public boolean addCareTaker(String firstName, String lastName, String cprNo, int employeeNo) { // Slet Cpr nummer ?
     if (department.getCareTakerById(employeeNo) != null) { // Bør man lave try/catch her? -> OutOfBoundsExeption osv..
       return false;                                        // Afvist: medarbejdernummeret er allerede taget
     }
