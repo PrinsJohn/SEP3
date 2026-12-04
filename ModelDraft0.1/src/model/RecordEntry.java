@@ -1,39 +1,56 @@
 package model;
-import java.time.LocalDate;
-public class RecordEntry {
-  private LocalDate entryDate;
-  private String noteText;
-  private CareTaker createdBy;
+
+import java.time.LocalDateTime;
+
+public class RecordEntry
+{
   private int entryNo;
+  private String noteText;      // Den aktuelle tekst
+  private String originalText;  // Den første tekst - bliver aldrig ændret
+  private CareTaker createdBy;
+  private LocalDateTime entryDateTime;
+  private CareTaker editedBy;           // null hvis noten aldrig er redigeret
+  private LocalDateTime editedDateTime; // null hvis noten aldrig er redigeret
+  private boolean deleted;
+
   public RecordEntry(String noteText, CareTaker createdBy, int entryNo) {
-    this.entryDate = LocalDate.now();
-    this.noteText = noteText;
-    this.createdBy = createdBy;
     this.entryNo = entryNo;
-  }
-  public LocalDate getEntryDate() {
-    return entryDate;
-  }
-  public void setEntryDate(LocalDate entryDate) {
-    this.entryDate = entryDate;
-  }
-  public String getNoteText() {
-    return noteText;
-  }
-  public void setNoteText(String noteText) {
     this.noteText = noteText;
-  }
-  public CareTaker getCreatedBy() {
-    return createdBy;
-  }
-  public void setCreatedBy(CareTaker createdBy) {
+    this.originalText = noteText;
     this.createdBy = createdBy;
+    this.entryDateTime = LocalDateTime.now();
+    this.editedBy = null;
+    this.editedDateTime = null;
+    this.deleted = false;
   }
-  public int getEntryNo() {
-    return entryNo;
+
+  public void edit(String newText, CareTaker editor) {
+    this.noteText = newText;
+    this.editedBy = editor;
+    this.editedDateTime = LocalDateTime.now();
   }
-  public void setEntryNo(int entryNo) {
-    this.entryNo = entryNo;
+  public void markAsDeleted() {
+    this.deleted = true;
   }
+  public boolean isCreatedBy(CareTaker careTaker) {
+    return createdBy.equals(careTaker); // Person.equals sammenligner cpr
+  }
+  public boolean containsText(String searchTerm) {
+    return noteText.toLowerCase().contains(searchTerm.toLowerCase());
+  }
+  public boolean isEdited() {
+    return editedBy != null;
+  }
+  public boolean isDeleted() {
+    return deleted;
+  }
+
+  public int getEntryNo() {return entryNo;}
+  public String getNoteText() {return noteText;}
+  public String getOriginalText() {return originalText;}
+  public CareTaker getCreatedBy() {return createdBy;}
+  public LocalDateTime getEntryDateTime() {return entryDateTime;}
+  public CareTaker getEditedBy() {return editedBy;}
+  public LocalDateTime getEditedDateTime() {return editedDateTime;}
 }
 
