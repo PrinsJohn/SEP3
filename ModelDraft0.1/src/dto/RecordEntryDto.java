@@ -1,4 +1,5 @@
 package dto;
+import dto.RecordEntryDto;
 
 public class RecordEntryDto
 {

@@ -16,6 +16,16 @@ public class HomePageController
     this.viewHandler = viewHandler;
     this.model = model;
 
+    // Klik på en patient åbner patientsiden
+    patientListView.setOnMouseClicked(event -> {
+      PatientDto selected = patientListView.getSelectionModel().getSelectedItem();
+      if (selected != null) {
+        viewHandler.getPatientController().showPatient(selected);
+        viewHandler.changeScene(ViewHandler.PATIENT_SCENE);
+        patientListView.getSelectionModel().clearSelection();
+      }
+    });
+
     // Bestemmer hvad der står i hver række i listen
     patientListView.setCellFactory(list -> new ListCell<>()
     {
@@ -41,4 +51,5 @@ public class HomePageController
     patientListView.getItems().clear();
     patientListView.getItems().addAll(model.getAdmittedPatients());
   }
+
 }
