@@ -25,14 +25,17 @@ public class ViewHandler {
   private CreateEntryController createEntryController;
   private EditEntryController editEntryController;
 
-  public ViewHandler(Stage primaryStage, DepartmentModel model){
+  public ViewHandler(Stage primaryStage, DepartmentModel model)
+  {
     this.primaryStage = primaryStage;
 
     // ---------- Choose User ----------
     FXMLLoader loader = new FXMLLoader();
     String fileName = "ChooseUserView.fxml";
     loader.setLocation(getClass().getResource(fileName)); //OBS: Filnavn - vi beskytter os med try/catch
-    try {
+
+    try
+    {
       chooseUserScene = new Scene(loader.load());
       chooseUserController = loader.getController();
       chooseUserController.init(this, model);

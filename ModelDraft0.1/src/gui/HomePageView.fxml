@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane prefHeight="589.0" prefWidth="832.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.HomePageController">
     <children>
-        <TabPane prefHeight="430.0" prefWidth="584.0" tabClosingPolicy="UNAVAILABLE">
+        <TabPane prefHeight="589.0" prefWidth="830.0" tabClosingPolicy="UNAVAILABLE">
             <tabs>
-                <Tab closable="false" text="Home" />
+                <Tab closable="false" text="Home">
+               <content>
+                  <ListView fx:id="patientListView" prefHeight="367.0" prefWidth="516.0" />
+               </content></Tab>
                 <Tab text="View">
                     <content>
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
