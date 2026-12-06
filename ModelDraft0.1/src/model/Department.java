@@ -68,7 +68,8 @@ public class Department
   public void addRoom(Room room) { // Overloadet metode
     this.rooms.add(room); // Tilføjer et eksisterende Room-objekt, oprettet et andet sted
   }
-  public void addRoom(int numberOfBeds, int roomNumber) { // Skal måske smides i en "DepartmentModelManager"
+  public void addRoom(int numberOfBeds, int roomNumber) {
+
     Room newRoom = new Room(numberOfBeds, roomNumber);
     this.rooms.add(newRoom);
   }
