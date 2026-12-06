@@ -1,8 +1,9 @@
 package model;
 
 import java.util.ArrayList;
+import java.io.Serializable; // Til persistence
 
-public class Record
+public class Record implements Serializable // Til persistence (at gemme filer)
 {
   private ArrayList<RecordEntry> recordEntries;
   private int nextEntryNo;

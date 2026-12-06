@@ -1,8 +1,9 @@
 package model;
 
 import java.util.ArrayList;
+import java.io.Serializable; // Til persistence
 
-public class Room
+public class Room implements Serializable // Til persistence (at gemme filer)
 {
   private int numberOfBeds;
   private int roomNumber;

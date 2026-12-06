@@ -5,6 +5,7 @@ import dto.PatientDto;
 import dto.RoomDto;
 import dto.RecordEntryDto;
 import java.util.ArrayList;
+import java.io.FileNotFoundException; // Persistens
 
 // Det som View får lov at snakke med
 // alle de relevante metoder som GUI skal bruge ift department
@@ -40,6 +41,11 @@ public interface DepartmentModel {
   RecordEntryDto getEntry(String cprNo, int entryNo);
   boolean editEntry(String cprNo, int entryNo, String newText);
   boolean deleteEntry(String cprNo, int entryNo);
+
+  // PERSISTENCE
+  void saveDepartmentToFile(String fileName) throws FileNotFoundException;
+  void loadDepartmentFromFile(String fileName) throws FileNotFoundException;
+  String FILE_NAME = "careflow.bin";
 
 
 }

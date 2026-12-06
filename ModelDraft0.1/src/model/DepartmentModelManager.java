@@ -4,6 +4,10 @@ import dto.CareTakerDto; // Vi importerer fra dto pakken så vi kan bruge klasse
 import dto.PatientDto;
 import dto.RecordEntryDto;
 import dto.RoomDto;
+
+import persistence.DepartmentPersistence;
+
+import java.io.FileNotFoundException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -15,8 +19,10 @@ public class DepartmentModelManager implements DepartmentModel
 {
   private Department department;
   private CareTaker currentCareTaker;
+  private DepartmentPersistence persistence;
 
-  public DepartmentModelManager(String deptName, int deptNo) {    // Constructor
+  public DepartmentModelManager(String deptName, int deptNo, DepartmentPersistence persistence) {    // Constructor
+    this.persistence = persistence;
     department = new Department(deptName, deptNo);
     currentCareTaker = null;                                      // CurrentCareTaker er null indtil vi har angivet den
   }
@@ -32,6 +38,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;                                        // Afvist: medarbejdernummeret er allerede taget
     }
     department.addCareTaker(new CareTaker(firstName, lastName, cprNo, employeeNo));
+    saveToFile();
     return true;
   }
   @Override public ArrayList<CareTakerDto> getCareTakers() {
@@ -60,6 +67,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;                                  // Altså bliver den afvist hvis vi *ikke* får "null"
     }
     department.addRoom(numberOfBeds, roomNumber);
+    saveToFile();
     return true;
   }
   @Override public ArrayList<RoomDto> getRooms() {
@@ -84,6 +92,7 @@ public class DepartmentModelManager implements DepartmentModel
     }
     Patient patient = new Patient(firstName, lastName, cprNo, address);
     department.addPatient(patient);
+    saveToFile();
     return true;
   }
   @Override public PatientDto getPatientById(String cprNo) {
@@ -130,7 +139,9 @@ public class DepartmentModelManager implements DepartmentModel
     if (patient.isDischarged()) {                       // Tjekker om patienten er udskrevet
       return false;                                     // - skal specificeres så den returnerer en fejlmeddelelse
     }
-    return patient.assignToRoom(room);                  // Forsøger at indskrive patienten på værelset vha. assignToRoom metoden
+    boolean p = patient.assignToRoom(room);             // Forsøger at indskrive patienten på værelset vha. assignToRoom metoden
+    saveToFile();
+    return p;
   }
   @Override public boolean dischargePatient(String cprNo) {
     Patient patient = department.getPatientById(cprNo);
@@ -138,6 +149,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;
     }
     patient.discharge();
+    saveToFile();
     return true;
   }
 
@@ -151,6 +163,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false; // Use case 1, ALT3: tom note
     }
     patient.getRecord().addEntry(noteText, currentCareTaker);
+    saveToFile();
     return true;
   }
   @Override public ArrayList<RecordEntryDto> getEntries(String cprNo) {
@@ -186,6 +199,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false; // Use case 4, ALT1: kun egne entries, og ikke slettede
     }
     entry.edit(newText, currentCareTaker);
+    saveToFile();
     return true;
   }
   @Override public boolean deleteEntry(String cprNo, int entryNo) {
@@ -197,8 +211,33 @@ public class DepartmentModelManager implements DepartmentModel
       return false;
     }
     entry.markAsDeleted(); // Entry bliver i journalen og er stadig synlig
+    saveToFile();
     return true;
   }
+
+  // ********** PERSISTENCE ****************
+  @Override public void saveDepartmentToFile(String fileName)
+      throws FileNotFoundException
+  {
+    persistence.save(department, fileName);
+  }
+
+  @Override public void loadDepartmentFromFile(String fileName)
+      throws FileNotFoundException
+  {
+    department = persistence.load(fileName);
+  }
+  private void saveToFile() { // OBS.: Privat hjælpemetode
+    try {
+      saveDepartmentToFile(FILE_NAME);
+    }
+    catch (FileNotFoundException e) {
+      System.out.println("File not found, or could not be opened");
+    }
+  }
+
+
+
 
   //  CREATING DATA TRANSFER OBJECT **************************************
   // Disse er *private* metoder - de implementerer *ikke* noget fra interface

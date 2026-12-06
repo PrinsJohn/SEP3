@@ -1,7 +1,8 @@
 package model;
 import java.util.ArrayList;
+import java.io.Serializable; // Til persistence
 
-public class Department
+public class Department implements Serializable // Til persistence (at gemme filer)
 {
   private String deptName;
   private int deptNo;
@@ -68,7 +69,8 @@ public class Department
   public void addRoom(Room room) { // Overloadet metode
     this.rooms.add(room); // Tilføjer et eksisterende Room-objekt, oprettet et andet sted
   }
-  public void addRoom(int numberOfBeds, int roomNumber) { // Skal måske smides i en "DepartmentModelManager"
+  public void addRoom(int numberOfBeds, int roomNumber) {
+
     Room newRoom = new Room(numberOfBeds, roomNumber);
     this.rooms.add(newRoom);
   }
