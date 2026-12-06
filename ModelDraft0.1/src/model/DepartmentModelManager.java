@@ -4,6 +4,10 @@ import dto.CareTakerDto; // Vi importerer fra dto pakken så vi kan bruge klasse
 import dto.PatientDto;
 import dto.RecordEntryDto;
 import dto.RoomDto;
+
+import persistence.DepartmentPersistence;
+
+import java.io.FileNotFoundException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -15,8 +19,10 @@ public class DepartmentModelManager implements DepartmentModel
 {
   private Department department;
   private CareTaker currentCareTaker;
+  private DepartmentPersistence persistence;
 
-  public DepartmentModelManager(String deptName, int deptNo) {    // Constructor
+  public DepartmentModelManager(String deptName, int deptNo, DepartmentPersistence persistence) {    // Constructor
+    this.persistence = persistence;
     department = new Department(deptName, deptNo);
     currentCareTaker = null;                                      // CurrentCareTaker er null indtil vi har angivet den
   }
@@ -199,6 +205,22 @@ public class DepartmentModelManager implements DepartmentModel
     entry.markAsDeleted(); // Entry bliver i journalen og er stadig synlig
     return true;
   }
+
+  // ********** PERSISTENCE ****************
+  @Override public void saveDepartmentToFile(String fileName)
+      throws FileNotFoundException
+  {
+    persistence.save(department, fileName);
+  }
+
+  @Override public void loadDepartmentFromFile(String fileName)
+      throws FileNotFoundException
+  {
+    department = persistence.load(fileName);
+  }
+
+
+
 
   //  CREATING DATA TRANSFER OBJECT **************************************
   // Disse er *private* metoder - de implementerer *ikke* noget fra interface
