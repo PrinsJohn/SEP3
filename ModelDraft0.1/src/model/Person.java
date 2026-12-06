@@ -1,5 +1,7 @@
 package model;
-public abstract class Person
+
+import java.io.Serializable; // Til persistence (Patient og CareTaker behøver ikke fordi de er sub-klasser til Person)
+public abstract class Person implements Serializable // Til persistence (at gemme filer)
 {
   private String firstName, lastName, cprNo;
 

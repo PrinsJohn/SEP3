@@ -1,8 +1,9 @@
 package model;
 
 import java.time.LocalDateTime;
+import java.io.Serializable; // Til persistence
 
-public class RecordEntry
+public class RecordEntry implements Serializable // Til persistence (at gemme filer)
 {
   private int entryNo;
   private String noteText;      // Den aktuelle tekst

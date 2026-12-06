@@ -1,7 +1,8 @@
 package model;
 import java.util.ArrayList;
+import java.io.Serializable; // Til persistence
 
-public class Department
+public class Department implements Serializable // Til persistence (at gemme filer)
 {
   private String deptName;
   private int deptNo;
