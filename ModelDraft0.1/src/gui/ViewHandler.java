@@ -104,6 +104,8 @@ public class ViewHandler {
     changeScene(CHOOSE_USER_SCENE);
   }
 
+  // ************** CHANGE SCENE ****************
+  // Laves om til switch statement ?
   public void changeScene(String sceneName){
     if (CHOOSE_USER_SCENE.equals(sceneName)) {
       primaryStage.setTitle("CareFlow - Choose User");
