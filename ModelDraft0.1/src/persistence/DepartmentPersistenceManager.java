@@ -7,8 +7,7 @@ import java.io.*;
 // Koden her er kopieret fra "PersonPersistenceManager" eksemplet fra "Files"
 // (undervisningen)
 // "Person" er bare ændret til "Department"
-public class DepartmentPersistenceManager implements DepartmentPersistence
-{
+public class DepartmentPersistenceManager implements DepartmentPersistence {
   @Override public void save(Department department, String fileName)
       throws FileNotFoundException {
     FileOutputStream fileOut = new FileOutputStream(fileName);

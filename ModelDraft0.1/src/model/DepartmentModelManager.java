@@ -38,6 +38,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;                                        // Afvist: medarbejdernummeret er allerede taget
     }
     department.addCareTaker(new CareTaker(firstName, lastName, cprNo, employeeNo));
+    saveToFile();
     return true;
   }
   @Override public ArrayList<CareTakerDto> getCareTakers() {
@@ -66,6 +67,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;                                  // Altså bliver den afvist hvis vi *ikke* får "null"
     }
     department.addRoom(numberOfBeds, roomNumber);
+    saveToFile();
     return true;
   }
   @Override public ArrayList<RoomDto> getRooms() {
@@ -90,6 +92,7 @@ public class DepartmentModelManager implements DepartmentModel
     }
     Patient patient = new Patient(firstName, lastName, cprNo, address);
     department.addPatient(patient);
+    saveToFile();
     return true;
   }
   @Override public PatientDto getPatientById(String cprNo) {
@@ -136,7 +139,9 @@ public class DepartmentModelManager implements DepartmentModel
     if (patient.isDischarged()) {                       // Tjekker om patienten er udskrevet
       return false;                                     // - skal specificeres så den returnerer en fejlmeddelelse
     }
-    return patient.assignToRoom(room);                  // Forsøger at indskrive patienten på værelset vha. assignToRoom metoden
+    boolean p = patient.assignToRoom(room);             // Forsøger at indskrive patienten på værelset vha. assignToRoom metoden
+    saveToFile();
+    return p;
   }
   @Override public boolean dischargePatient(String cprNo) {
     Patient patient = department.getPatientById(cprNo);
@@ -144,6 +149,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;
     }
     patient.discharge();
+    saveToFile();
     return true;
   }
 
@@ -157,6 +163,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false; // Use case 1, ALT3: tom note
     }
     patient.getRecord().addEntry(noteText, currentCareTaker);
+    saveToFile();
     return true;
   }
   @Override public ArrayList<RecordEntryDto> getEntries(String cprNo) {
@@ -192,6 +199,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false; // Use case 4, ALT1: kun egne entries, og ikke slettede
     }
     entry.edit(newText, currentCareTaker);
+    saveToFile();
     return true;
   }
   @Override public boolean deleteEntry(String cprNo, int entryNo) {
@@ -203,6 +211,7 @@ public class DepartmentModelManager implements DepartmentModel
       return false;
     }
     entry.markAsDeleted(); // Entry bliver i journalen og er stadig synlig
+    saveToFile();
     return true;
   }
 
@@ -217,6 +226,14 @@ public class DepartmentModelManager implements DepartmentModel
       throws FileNotFoundException
   {
     department = persistence.load(fileName);
+  }
+  private void saveToFile() { // OBS.: Privat hjælpemetode
+    try {
+      saveDepartmentToFile(FILE_NAME);
+    }
+    catch (FileNotFoundException e) {
+      System.out.println("File not found, or could not be opened");
+    }
   }
 
 

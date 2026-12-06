@@ -45,6 +45,7 @@ public interface DepartmentModel {
   // PERSISTENCE
   void saveDepartmentToFile(String fileName) throws FileNotFoundException;
   void loadDepartmentFromFile(String fileName) throws FileNotFoundException;
+  String FILE_NAME = "careflow.bin";
 
 
 }

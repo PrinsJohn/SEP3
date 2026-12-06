@@ -16,7 +16,13 @@ public class Main extends Application {
   @Override public void start(Stage primaryStage){
     DepartmentPersistence persistence = new DepartmentPersistenceManager();
     DepartmentModel model = new DepartmentModelManager("Medical Department", 1, persistence);
-    generateData(model);
+    try { // Vi prøver lige at se om der ligger en fil før vi kalder "generateData"
+      model.loadDepartmentFromFile(DepartmentModel.FILE_NAME);
+    }
+    catch (FileNotFoundException e) {
+      System.out.println("Ingen fil - laver startdata");
+      generateData(model);
+    }
     new ViewHandler(primaryStage, model);
   }
 
