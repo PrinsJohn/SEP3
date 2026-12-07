@@ -11,11 +11,17 @@ public class RecordEntryDto
   private final String editedByName;   // "" hvis aldrig redigeret
   private final String editedDateTime; // "" hvis aldrig redigeret
   private final boolean deleted;
-  private final boolean editable;      // true hvis den aktuelle plejer må redigere og slette noten
+  private final boolean editable;// true hvis den aktuelle plejer må redigere og slette noten
+  private String originalText; // når noget bliver ændret kalder den original tekst
+
+  public String getOriginalText()
+  {
+    return originalText;
+  }
 
   public RecordEntryDto(int entryNo, String noteText, String createdByName, String entryDateTime,
       boolean edited, String editedByName, String editedDateTime,
-      boolean deleted, boolean editable) {
+      boolean deleted, boolean editable, String originalText) {
     this.entryNo = entryNo;
     this.noteText = noteText;
     this.createdByName = createdByName;
@@ -25,6 +31,7 @@ public class RecordEntryDto
     this.editedDateTime = editedDateTime;
     this.deleted = deleted;
     this.editable = editable;
+    this.originalText = originalText;
   }
   public int getEntryNo() {return entryNo;}
   public String getNoteText() {return noteText;}
