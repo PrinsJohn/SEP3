@@ -1,5 +1,4 @@
-package gui;
-
+import gui.ViewHandler;
 import javafx.application.Application;            // "javafx" : det, der gør at vores fxml filer kan blive til vinduer
 import javafx.stage.Stage;
 import model.DepartmentModel;                     // "model": pakken med selve programmets logik hentes
