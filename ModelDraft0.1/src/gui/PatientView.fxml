@@ -28,5 +28,9 @@
     <Button fx:id="addNoteButton" onAction="#handleAddNote" text="Add note" />
     <Separator />
     <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="History" />
-    <ListView fx:id="entryListView" VBox.vgrow="ALWAYS" />
+    <ListView fx:id="entryListView" VBox.vgrow="ALWAYS" onMouseClicked="#handleNoteSelected" onKeyReleased="#handleNoteSelected" />
+    <HBox spacing="10.0">
+        <Button fx:id="editNoteButton" onAction="#handleEditNote" text="Edit selected note" />
+        <Button fx:id="showOriginalButton" onAction="#handleShowOriginal" text="Show original" />
+    </HBox>
 </VBox>
