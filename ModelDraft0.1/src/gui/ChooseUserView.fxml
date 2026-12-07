@@ -13,6 +13,6 @@
     <Label prefHeight="30.0" prefWidth="132.0" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Choose User" />
 
     <!-- Svarer til User 1 og User 2 i diagrammet -->
-    <Button fx:id="btnUser1" mnemonicParsing="false" onAction="#handleUser1" prefWidth="150.0" text="User 1" />
-    <Button fx:id="btnUser2" mnemonicParsing="false" onAction="#handleUser2" prefWidth="150.0" text="User 2" />
+    <Button fx:id="btnUser1" mnemonicParsing="false" onAction="#handleUser1" prefWidth="150.0" text="Healthcare Worker" />
+    <Button fx:id="btnUser2" mnemonicParsing="false" onAction="#handleUser2" prefWidth="150.0" text="Manager" />
 </VBox>

@@ -274,7 +274,7 @@ public class DepartmentModelManager implements DepartmentModel
     boolean editable = entry.isCreatedBy(currentCareTaker) && !entry.isDeleted();
     return new RecordEntryDto(entry.getEntryNo(), entry.getNoteText(),
         entry.getCreatedBy().getFullName(), formatDateTime(entry.getEntryDateTime()),
-        entry.isEdited(), editedByName, editedDateTime, entry.isDeleted(), editable);
+        entry.isEdited(), editedByName, editedDateTime, entry.isDeleted(), editable, entry.getOriginalText());
   }
 
   // Liste af RecordEntry -> liste af DTO'er, nyeste først
