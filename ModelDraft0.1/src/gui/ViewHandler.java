@@ -113,7 +113,7 @@ public class ViewHandler {
       primaryStage.show();
     }
     else if (HOME_PAGE_SCENE.equals(sceneName)) {
-      primaryStage.setTitle("CareFlow - Home");
+      primaryStage.setTitle("CareFlow - Department");
       primaryStage.setScene(homePageScene);
       primaryStage.show();
     }
