@@ -97,7 +97,7 @@ public class ViewHandler {
       editEntryController.init(this, model);
     }
     catch (IOException e) {
-      System.out.println("failed to load " + fileName);
+      System.out.println("failed to load: " + fileName);
       System.exit(1);
     }
 
