@@ -35,21 +35,27 @@
                     <content>
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <HBox layoutX="14.0" layoutY="14.0" prefHeight="128.0" prefWidth="506.0">
+                        <HBox layoutX="14.0" layoutY="14.0" prefHeight="128.0" prefWidth="506.0" spacing="10.0">
                            <children>
-                              <VBox prefHeight="200.0" prefWidth="100.0">
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
                                  <children>
                                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Rooms" wrappingWidth="82.13671875" />
                                     <Button mnemonicParsing="false" text="Add room" />
                                  </children>
                               </VBox>
-                              <VBox prefHeight="200.0" prefWidth="100.0">
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
                                  <children>
                                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Patients" wrappingWidth="54.0234375" />
                                     <Button mnemonicParsing="false" text="Add patient" />
                                  </children>
                               </VBox>
-                              <VBox prefHeight="200.0" prefWidth="100.0" />
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Templates" wrappingWidth="62.82342529296875" />
+                                    <Button mnemonicParsing="false" text="Add template" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
                               <VBox prefHeight="200.0" prefWidth="100.0" />
                            </children>
                         </HBox>
