@@ -166,7 +166,7 @@ public class PatientController
     Alert alert = new Alert(AlertType.CONFIRMATION);
     alert.setTitle("CONFIRM REMOVAL OF PATIENT");
     alert.setHeaderText("Are you sure you want to remove patient?");
-    alert.setContentText("This action is irreversible and for TESTING PURPOSES ONLY");
+    alert.setContentText("This action is irreversible and is for TESTING PURPOSES ONLY");
 
     Optional<ButtonType> result = alert.showAndWait();
 
