@@ -166,16 +166,13 @@ public class PatientController
     Alert alert = new Alert(AlertType.CONFIRMATION);
     alert.setTitle("CONFIRM REMOVAL OF PATIENT");
     alert.setHeaderText("Are you sure you want to remove patient?");
-    alert.setContentText("This action is irreversible and only for TESTING PURPOSES");
+    alert.setContentText("This action is irreversible and for TESTING PURPOSES ONLY");
 
     Optional<ButtonType> result = alert.showAndWait();
 
     if (result.isPresent() && result.get() == ButtonType.OK) {
       // Brugeren trykkede OK / Confirm
-      ;
-    } else {
-      // Brugeren trykkede Cancel eller lukkede vinduet
-      System.out.println("Handling annulleret.");
+      model.removePatient(cprLabel.getText());
     }
   }
 

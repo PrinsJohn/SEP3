@@ -27,7 +27,7 @@ public interface DepartmentModel {
 
   // Patient
   boolean addPatient(String firstName, String lastName, String cprNo, String address);
-  boolean removePatient(String cprNo);
+  void removePatient(String cprNo);
   PatientDto getPatientById(String cprNo);
   ArrayList<PatientDto> getAdmittedPatients();
   ArrayList<PatientDto> getDischargedPatients();
