@@ -2,13 +2,28 @@ package gui;
 
 import dto.PatientDto;
 import javafx.fxml.FXML;
-import javafx.scene.control.ListCell;
+import java.util.ArrayList;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.Pane;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 import model.DepartmentModel;
 
 public class HomePageController
 {
   @FXML private ListView<PatientDto> patientListView;
+  @FXML private Button addPatientViewButton;
+  @FXML private Pane addPatientPane;
+  @FXML private TextField firstNameField;
+  @FXML private TextField lastNameField;
+  @FXML private TextField cprField;
+  @FXML private TextField addressField;
+  @FXML private Label addPatientErrorMsg;
   private ViewHandler viewHandler;
   private DepartmentModel model;
 
@@ -51,5 +66,41 @@ public class HomePageController
     patientListView.getItems().clear();
     patientListView.getItems().addAll(model.getAdmittedPatients());
   }
+
+  // ******************* MANAGE TAB -> ADD PATIENT ********************
+
+
+
+  @FXML // Viser siden
+  private void showAddPatientPane(){
+    clearAddPatientPane();
+    addPatientPane.setVisible(true);
+  }
+  @FXML
+  private void clearAddPatientPane(){
+    firstNameField.clear();
+    addPatientPane.setVisible(false);
+    addPatientErrorMsg.setVisible(false);
+  }
+
+  @FXML
+  private void createNewPatient(){
+    String f = firstNameField.getText().trim();
+    String l = lastNameField.getText().trim();
+    String c = cprField.getText().trim();
+    String a = addressField.getText().trim();
+    if (model.addPatient(f,l,c,a)){
+      clearAddPatientPane();
+      updatePatientList();
+      viewHandler.getPatientController().showPatient(model.getPatientById(c));
+      viewHandler.changeScene(ViewHandler.PATIENT_SCENE);
+    } else {
+      addPatientErrorMsg.setVisible(true);
+    }
+  }
+
+
+
+
 
 }

@@ -95,6 +95,12 @@ public class DepartmentModelManager implements DepartmentModel
     saveToFile();
     return true;
   }
+  @Override public boolean removePatient(String cprNo);{
+
+
+  }
+
+
   @Override public PatientDto getPatientById(String cprNo) {
     Patient patient = department.getPatientById(cprNo);
     if (patient == null) {

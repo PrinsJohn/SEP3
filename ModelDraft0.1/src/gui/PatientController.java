@@ -8,6 +8,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import java.util.Optional;
 import model.DepartmentModel;
 
 public class PatientController
@@ -157,4 +160,26 @@ public class PatientController
 
     showMessage("Original note:\n\n" + entry.getOriginalText());
   }
+
+  @FXML
+  private void handleRemovePatientButton(){
+    Alert alert = new Alert(AlertType.CONFIRMATION);
+    alert.setTitle("CONFIRM REMOVAL OF PATIENT");
+    alert.setHeaderText("Are you sure you want to remove patient?");
+    alert.setContentText("This action is irreversible and only for TESTING PURPOSES");
+
+    Optional<ButtonType> result = alert.showAndWait();
+
+    if (result.isPresent() && result.get() == ButtonType.OK) {
+      // Brugeren trykkede OK / Confirm
+      ;
+    } else {
+      // Brugeren trykkede Cancel eller lukkede vinduet
+      System.out.println("Handling annulleret.");
+    }
+  }
+
+
+
+
 }

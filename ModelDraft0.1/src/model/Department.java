@@ -80,6 +80,9 @@ public class Department implements Serializable // Til persistence (at gemme fil
   public void addPatient(Patient patient) {
     patients.add(patient);
   }
+  public void removePatient(Patient patient) {
+    this.patients.remove(patient);
+  }
   public void addCareTaker(CareTaker careTaker){
     this.careTakers.add(careTaker);
   }
