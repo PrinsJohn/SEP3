@@ -28,7 +28,7 @@
    <HBox spacing="10.0">
       <children>
           <Button fx:id="addNoteButton" onAction="#handleAddNote" text="Add note" />
-         <Button fx:id="removePatientButton" mnemonicParsing="false" text="Remove patient" />
+         <Button fx:id="removePatientButton" mnemonicParsing="false" onAction="#handleRemovePatientButton" text="Remove patient" />
          <Button fx:id="assignRoomButton" mnemonicParsing="false" text="Assign room" visible="false" />
       </children>
       <opaqueInsets>

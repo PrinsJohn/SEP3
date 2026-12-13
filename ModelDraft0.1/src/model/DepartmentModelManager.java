@@ -98,6 +98,7 @@ public class DepartmentModelManager implements DepartmentModel
   @Override public void removePatient(String cprNo){
     Patient patient = department.getPatientById(cprNo);
     department.removePatient(patient);
+    saveToFile();
   }
 
 

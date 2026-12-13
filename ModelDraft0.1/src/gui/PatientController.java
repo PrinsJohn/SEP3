@@ -172,7 +172,10 @@ public class PatientController
 
     if (result.isPresent() && result.get() == ButtonType.OK) {
       // Brugeren trykkede OK / Confirm
-      model.removePatient(cprLabel.getText());
+      model.removePatient(selectedPatient.getCprNo());
+      viewHandler.getHomePageController().updatePatientList();
+      selectedPatient = null;
+      handleBack();
     }
   }
 
