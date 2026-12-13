@@ -79,6 +79,9 @@ public class HomePageController
   @FXML
   private void clearAddPatientPane(){
     firstNameField.clear();
+    lastNameField.clear();
+    cprField.clear();
+    addressField.clear();
     addPatientPane.setVisible(false);
     addPatientErrorMsg.setVisible(false);
   }
