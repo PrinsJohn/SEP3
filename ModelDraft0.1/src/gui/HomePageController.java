@@ -92,12 +92,24 @@ public class HomePageController
     String l = lastNameField.getText().trim();
     String c = cprField.getText().trim();
     String a = addressField.getText().trim();
+
+    if (f.isEmpty() || l.isEmpty() || c.isEmpty() || a.isEmpty()) {
+      addPatientErrorMsg.setText("Fill out all information");
+      addPatientErrorMsg.setVisible(true);
+      return;
+    }
+    if (!c.matches("\\d{6}-\\d{4}")) { // Mega ai formattering. Ved ikke om man kunne have løst det med "char"?
+      addPatientErrorMsg.setText("CPR nr must be formated: xxxxxx-xxxx");
+      addPatientErrorMsg.setVisible(true);
+      return;
+    }
     if (model.addPatient(f,l,c,a)){
       clearAddPatientPane();
       updatePatientList();
       viewHandler.getPatientController().showPatient(model.getPatientById(c));
       viewHandler.changeScene(ViewHandler.PATIENT_SCENE);
     } else {
+      addPatientErrorMsg.setText("Patient already exists in system");
       addPatientErrorMsg.setVisible(true);
     }
   }
