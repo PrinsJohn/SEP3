@@ -17,6 +17,7 @@ public class PatientController
 {
   @FXML private Button editNoteButton;
   @FXML private Button showOriginalButton;
+  @FXML private Button assignToRoomButtom;
   @FXML private Label nameLabel;
   @FXML private Label cprLabel;
   @FXML private Label addressLabel;
@@ -178,8 +179,5 @@ public class PatientController
       handleBack();
     }
   }
-
-
-
 
 }

@@ -29,7 +29,7 @@
       <children>
           <Button fx:id="addNoteButton" onAction="#handleAddNote" text="Add note" />
          <Button fx:id="removePatientButton" mnemonicParsing="false" onAction="#handleRemovePatientButton" text="Remove patient" />
-         <Button fx:id="assignRoomButton" mnemonicParsing="false" text="Assign room" visible="false" />
+         <Button fx:id="assignRoomButton" mnemonicParsing="false" text="Assign room" />
       </children>
       <opaqueInsets>
          <Insets />
