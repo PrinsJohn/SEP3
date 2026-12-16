@@ -1,6 +1,7 @@
 package gui;
 
 import dto.PatientDto;
+import dto.RoomDto;
 import javafx.fxml.FXML;
 import java.util.ArrayList;
 import javafx.scene.control.Alert;
@@ -17,6 +18,7 @@ import model.DepartmentModel;
 public class HomePageController
 {
   @FXML private ListView<PatientDto> patientListView;
+  @FXML private ListView<RoomDto> roomsListView;
   @FXML private Button addPatientViewButton;
   @FXML private Pane addPatientPane;
   @FXML private TextField firstNameField;
@@ -51,7 +53,7 @@ public class HomePageController
           setText(null);
         } else {
           String room = patient.getRoomNumber().equals("No room")
-              ? "No room"
+              ? patient.getAddress()
               : "Room " + patient.getRoomNumber();
           setText(patient.getFirstName() + " " + patient.getLastName() + " - " + room);
         }
@@ -113,6 +115,8 @@ public class HomePageController
       addPatientErrorMsg.setVisible(true);
     }
   }
+
+
 
 
 

@@ -141,7 +141,7 @@
                            <children>
                               <ScrollPane prefHeight="616.0" prefWidth="210.0">
                                  <content>
-                                    <ListView prefHeight="646.0" prefWidth="216.0" />
+                                    <ListView fx:id="roomsListView" prefHeight="646.0" prefWidth="216.0" />
                                  </content>
                               </ScrollPane>
                               <Separator orientation="VERTICAL" prefHeight="200.0">
