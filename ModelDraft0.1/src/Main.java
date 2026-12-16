@@ -26,12 +26,12 @@ public class Main extends Application {
   }
 
   private void generateData(DepartmentModel model) {
-    model.addCareTaker("Anna", "Hansen", "111111-1111", 1);
-    model.addCareTaker("Bo", "Jensen", "222222-2222", 2);
+    model.addCareTaker("Helle", "Helle", "111111-1111", 1);
+    model.addCareTaker("Jens", "Thøgersen", "222222-2222", 2);
     model.addRoom(5, 101);
     model.addRoom(1, 102);
     model.addPatient("Karen", "Nielsen", "333333-3333", "TestVej 67");
-    model.addPatient("niels", "Karlsen", "444444-4445", "TestVej 76");
+    model.addPatient("Niels", "Karlsen", "444444-4445", "TestVej 76");
     model.assignPatientToRoom("333333-3333", 101);
     model.assignPatientToRoom("444444-4445", 101);
     model.setCurrentCareTaker(1);

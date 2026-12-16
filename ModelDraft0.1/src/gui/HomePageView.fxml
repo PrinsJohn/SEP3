@@ -34,7 +34,6 @@
                         <VBox prefHeight="637.0" prefWidth="207.0" spacing="10.0">
                            <children>
                               <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="212.0" text="Display discharged patients" />
-                              <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="176.0" text="CheckBox" />
                               <ChoiceBox prefWidth="150.0" />
                               <Separator prefWidth="200.0">
                                  <padding>
