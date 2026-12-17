@@ -19,7 +19,7 @@ public class Main extends Application {
       model.loadDepartmentFromFile(DepartmentModel.FILE_NAME);
     }
     catch (FileNotFoundException e) {
-      System.out.println("Ingen fil - laver startdata");
+      System.out.println("No file - creating start data");
       generateData(model);
     }
     new ViewHandler(primaryStage, model);
